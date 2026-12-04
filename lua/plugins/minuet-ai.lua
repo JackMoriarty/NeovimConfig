@@ -3,14 +3,19 @@ return {
   config = function()
     require("minuet").setup({
       provider = "openai_fim_compatible",
+      n_completions = 1, -- recommend for local model for resource saving
       provider_options = {
         openai_fim_compatible = {
-          name = "RemoteService",
-          end_point = "[RemoteURL]/completions",
+          name = "ollama",
+          end_point = "http://127.0.0.1:11434/v1/completions",
           api_key = function()
             return "TERM"
           end,
-          model = "FIMModel",
+          model = "qwen2.5-coder:1.5b",
+          optional = {
+            max_tokens = 56,
+            top_p = 0.9,
+          },
         },
       },
     })

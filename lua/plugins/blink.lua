@@ -4,6 +4,7 @@ return {
     -- optional: provides snippets for the snippet source
     "rafamadriz/friendly-snippets",
     "milanglacier/minuet-ai.nvim",
+    "Kaiser-Yang/blink-cmp-avante",
   },
 
   -- use a release tag to download pre-built binaries
@@ -59,8 +60,15 @@ return {
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
-      default = { "lsp", "path", "snippets", "buffer", "minuet" },
+      default = { "avante", "lsp", "path", "snippets", "buffer", "minuet" },
       providers = {
+        avante = {
+          name = "Avante",
+          module = "blink-cmp-avante",
+          opts = {
+            -- options for blink-cmp-avante
+          },
+        },
         minuet = {
           name = "minuet",
           module = "minuet.blink",
