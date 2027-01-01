@@ -9,5 +9,8 @@ if vim.g.neovide then
   -- vim.g.neovide_window_blurred = true
 end
 
+-- 关闭 LazyVim 的保存时自动格式化
+vim.g.autoformat = false
+
 -- 界面使用英文
 -- vim.cmd("language en_US")
